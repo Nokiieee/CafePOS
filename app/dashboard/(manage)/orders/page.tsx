@@ -4,7 +4,7 @@ import { DayPicker } from "@/components/orders/day-picker";
 import { OrderListSkeleton } from "@/components/orders/order-list";
 import { OrdersToolbar } from "@/components/orders/orders-toolbar";
 import { OrdersView } from "@/components/orders/orders-view";
-import { SignedInAs, SignedInAsFallback } from "@/components/pos/signed-in-as";
+import { PageHeader } from "@/components/manage/page-header";
 import { getCurrentUser, getRole } from "@/lib/auth";
 import { cafeDayFromParam, cafeToday, formatCafeDay, formatCafeDayShort } from "@/lib/cafe-time";
 import { filterDays } from "@/lib/date-range";
@@ -35,14 +35,7 @@ export const metadata: Metadata = {
 export default function OrdersPage({ searchParams }: PageProps<"/dashboard/orders">) {
   return (
     <main className="flex min-w-0 flex-1 flex-col gap-6 overflow-y-auto px-6 pt-8 pb-8 [scrollbar-color:var(--color-latte-300)_transparent] sm:px-10">
-      <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-        <h1 className="text-3xl font-semibold tracking-tight">Orders</h1>
-        <div className="min-w-0 max-w-full">
-          <Suspense fallback={<SignedInAsFallback />}>
-            <SignedInAs />
-          </Suspense>
-        </div>
-      </header>
+      <PageHeader title="Orders" />
 
       {/* Reading the URL and the database depends on the request, so this
           part streams in after the page's frame (Cache Components rule). */}

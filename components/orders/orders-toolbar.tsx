@@ -99,10 +99,12 @@ export function OrdersToolbar({
             type="button"
             aria-haspopup="dialog"
             onClick={openFilters}
-            className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-4 font-medium text-espresso-800 ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200"
+            className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-3.5 font-medium text-espresso-800 ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200 sm:px-4"
           >
             <PiSlidersHorizontal aria-hidden className="size-5" />
-            Filters
+            {/* On phones (below sm) just the icon, so the search box has room
+                for its hint; screen readers still hear "Filters". */}
+            <span className="sr-only sm:not-sr-only">Filters</span>
             {count > 0 && (
               <span className="flex h-6 min-w-6 items-center justify-center rounded-full bg-espresso-700 px-1.5 text-xs font-semibold text-milk tabular-nums">
                 <span className="sr-only">(</span>

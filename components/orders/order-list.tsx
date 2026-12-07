@@ -115,20 +115,25 @@ function OrderRow({ order, isSelected, onSelect }: OrderRowProps) {
       // The highlight only shows from lg up, where the receipt is beside the
       // list: below lg it opens full-screen instead (see OrdersView). The focus
       // ring is inset, so the card's rounded corners don't clip it.
-      className={`flex w-full items-center gap-4 px-6 py-4 text-left transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-espresso-700 focus-visible:ring-inset active:bg-latte-200 ${
+      //
+      // From sm up it's one line: time | items and details | total. On phones
+      // there's no room for the items between the other two, so it's a grid:
+      // time and total on top, then the items and details across the full width.
+      className={`grid w-full grid-cols-[minmax(0,1fr)_auto] items-center gap-x-4 gap-y-1 px-6 py-4 text-left transition-colors duration-200 outline-none focus-visible:ring-2 focus-visible:ring-espresso-700 focus-visible:ring-inset active:bg-latte-200 sm:flex sm:gap-4 ${
         isSelected ? "lg:bg-latte-100" : "hover:bg-latte-100/60"
       }`}
     >
-      <span className="w-20 shrink-0 font-semibold text-espresso-950 tabular-nums">
+      <span className="font-semibold text-espresso-950 tabular-nums sm:w-20 sm:shrink-0">
         {formatCafeTime(order.createdAt)}
       </span>
-      <span className="min-w-0 flex-1">
+      <span className="col-span-2 row-start-2 min-w-0 sm:flex-1">
         <span className="block truncate font-medium text-espresso-950">{summary}</span>
         <span className="mt-0.5 block truncate text-sm text-roast-500">
           {orderType} · {order.cashierName} · {itemCount} {itemCount === 1 ? "item" : "items"}
         </span>
       </span>
-      <span className="flex shrink-0 flex-col items-end gap-1">
+      {/* On phones the Voided tag sits beside the total, keeping the top line one line. */}
+      <span className="col-start-2 row-start-1 flex shrink-0 flex-row-reverse items-center gap-2 sm:flex-col sm:items-end sm:gap-1">
         {/* A voided order's total is crossed out: it no longer counts as a sale. */}
         <span
           className={`font-semibold tabular-nums ${

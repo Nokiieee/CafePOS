@@ -20,11 +20,20 @@ type SummaryViewProps = {
 export function SummaryView({ summary, showDates = false, datesLabel }: SummaryViewProps) {
   return (
     <div className="flex flex-col gap-6">
-      <dl className="grid grid-cols-2 gap-3 md:grid-cols-4">
-        <Stat label="Sales" value={formatPrice(summary.salesCents)} isMain />
+      {/* Four across from lg. Narrower (phones, iPad portrait) it's two
+          columns, with Sales on a row of its own, so its number (the
+          longest, like $12,345.00) has room, and Items sold on its own last
+          row, so no row is left with a gap. */}
+      <dl className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+        <Stat
+          label="Sales"
+          value={formatPrice(summary.salesCents)}
+          isMain
+          className="col-span-2 lg:col-span-1"
+        />
         <Stat label="Orders" value={summary.orderCount} />
         <Stat label="Average order" value={formatPrice(summary.averageCents)} />
-        <Stat label="Items sold" value={summary.itemsSold} />
+        <Stat label="Items sold" value={summary.itemsSold} className="col-span-2 lg:col-span-1" />
       </dl>
 
       <div className="grid items-start gap-6 lg:grid-cols-2">
@@ -44,12 +53,14 @@ type StatProps = {
   value: ReactNode;
   /** Sales: the page's one dark tile, like the bill's Total block. */
   isMain?: boolean;
+  /** Its place in the grid, like col-span-2. */
+  className?: string;
 };
 
-function Stat({ label, value, isMain = false }: StatProps) {
+function Stat({ label, value, isMain = false, className = "" }: StatProps) {
   return (
     <div
-      className={`rounded-2xl px-5 py-4 ${
+      className={`rounded-2xl px-5 py-4 ${className} ${
         isMain ? "bg-espresso-700 text-milk" : "bg-white ring-1 ring-latte-200"
       }`}
     >
@@ -318,9 +329,13 @@ export function SummarySkeleton() {
   return (
     <div aria-busy="true" aria-label="Loading the summary" className="flex flex-col gap-6">
       <div className={`h-12 w-80 max-w-full rounded-2xl ${block}`} />
-      <div className="grid grid-cols-2 gap-3 md:grid-cols-4">
+      {/* Laid out like the real tiles: the first and last span both columns below lg. */}
+      <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
         {[0, 1, 2, 3].map((tile) => (
-          <div key={tile} className={`h-24 rounded-2xl ${block}`} />
+          <div
+            key={tile}
+            className={`h-24 rounded-2xl ${block} ${tile === 0 || tile === 3 ? "col-span-2 lg:col-span-1" : ""}`}
+          />
         ))}
       </div>
       <div className="grid gap-6 lg:grid-cols-2">

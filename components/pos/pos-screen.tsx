@@ -10,6 +10,7 @@ import { CategoryNav } from "./category-nav";
 import { ChargeDialog } from "./charge-dialog";
 import { ItemDialog } from "./item-dialog";
 import { MenuGrid, MenuGridSkeleton } from "./menu-grid";
+import { RailMenuButton } from "./rail-drawer";
 import { useCurrentBill } from "./bill-provider";
 
 /** The menu from Supabase, or null when it couldn't be loaded. */
@@ -60,15 +61,19 @@ export function PosScreen({ account, menu }: PosScreenProps) {
       <CategoryNav selectedId={selected.id} onSelect={setSelectedId} />
 
       <main className="flex min-w-0 flex-1 flex-col gap-6 overflow-y-auto px-6 pt-8 pb-24 [scrollbar-color:var(--color-latte-300)_transparent] sm:px-10 md:pb-8">
-        <header className="flex flex-wrap items-center justify-between gap-x-6 gap-y-3">
-          <div className="flex items-baseline gap-3">
-            <h1 className="text-3xl font-semibold tracking-tight">
-              {selected.id === "all" ? "All items" : selected.label}
-            </h1>
-            {/* Nothing beside the title until the menu arrives. */}
-            <Suspense fallback={null}>
-              <ItemCount menu={menu} categoryId={selected.id} />
-            </Suspense>
+        <header className="flex flex-wrap items-center justify-between gap-x-3 gap-y-3 sm:gap-x-6">
+          <div className="flex items-center gap-2">
+            {/* Phones only: opens the categories (the rail) as a drawer. */}
+            <RailMenuButton />
+            <div className="flex items-baseline gap-3">
+              <h1 className="text-2xl font-semibold tracking-tight sm:text-3xl">
+                {selected.id === "all" ? "All items" : selected.label}
+              </h1>
+              {/* Nothing beside the title until the menu arrives. */}
+              <Suspense fallback={null}>
+                <ItemCount menu={menu} categoryId={selected.id} />
+              </Suspense>
+            </div>
           </div>
           <div className="min-w-0 max-w-full">{account}</div>
         </header>
