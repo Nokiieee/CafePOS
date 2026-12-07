@@ -2,10 +2,13 @@ import Link from "next/link";
 import type { ReactNode } from "react";
 import type { IconType } from "react-icons";
 import { PiCoffeeBeanFill } from "react-icons/pi";
+import { RailDrawer } from "./rail-drawer";
 
 // The latte-colored column on the left of every dashboard page: the logo at
 // the top, the mode's own tiles in the middle (categories in Register mode,
 // pages in Manage mode), and the switch to the other mode at the bottom.
+// On phones (below md) it's hidden, and the page header's ☰ button slides the
+// same column in as a drawer (rail-drawer.tsx).
 
 // Tile size and gap, in px. The category puck's position is calculated from these.
 export const TILE_HEIGHT = 76;
@@ -19,8 +22,8 @@ type RailProps = {
 };
 
 export function Rail({ children, footer }: RailProps) {
-  return (
-    <aside className="flex w-28 shrink-0 flex-col items-center gap-8 overflow-y-auto bg-latte-100 py-6 [scrollbar-width:none]">
+  const column = (
+    <>
       {/* Logo mark */}
       <div className="flex flex-col items-center gap-1 text-espresso-900">
         <PiCoffeeBeanFill aria-hidden className="size-9" />
@@ -32,9 +35,25 @@ export function Rail({ children, footer }: RailProps) {
       <nav aria-label="Pages" className="flex flex-col" style={{ gap: TILE_GAP }}>
         {footer}
       </nav>
-    </aside>
+    </>
+  );
+
+  return (
+    <>
+      {/* On screen from md up (tablets and laptops). */}
+      <aside className={`hidden w-28 shrink-0 bg-latte-100 md:flex ${COLUMN}`}>{column}</aside>
+
+      {/* Below md: the same column, in the drawer. */}
+      <RailDrawer>
+        <div className={`flex h-full ${COLUMN}`}>{column}</div>
+      </RailDrawer>
+    </>
   );
 }
+
+// The column's layout, the same on screen and in the drawer. It scrolls if
+// the screen is too short for every tile, without showing a scrollbar.
+const COLUMN = "flex-col items-center gap-8 overflow-y-auto py-6 [scrollbar-width:none]";
 
 // The "puck": one brown fill that glides to the selected tile. It goes first
 // in a list of tiles (the <ul> needs `relative`) and slides behind them, with

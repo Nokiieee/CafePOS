@@ -143,6 +143,8 @@ type MenuRowProps = {
 // a button can't hold another button.
 function MenuRow({ item, onEdit, onSwitch }: MenuRowProps) {
   const isOff = !item.isOnMenu;
+  // The price's color: faded with the rest of the row when it's off the menu.
+  const price = isOff ? "text-roast-500" : "text-espresso-700";
 
   return (
     <li className="relative">
@@ -172,21 +174,22 @@ function MenuRow({ item, onEdit, onSwitch }: MenuRowProps) {
             >
               {item.name}
             </span>
-            {isOff && (
-              <span className="shrink-0 rounded-md bg-latte-100 px-1.5 py-0.5 text-xs font-semibold text-roast-500">
-                Off the menu
-              </span>
-            )}
+            {isOff && <OffTag className="hidden sm:inline" />}
+          </span>
+          {/* Phones (below sm): the first line is left to the name, and the
+              price and the Off tag go on the second, in place of the
+              description (it's in the item's popup). */}
+          <span className="mt-1 flex items-center gap-2 sm:hidden">
+            <span className={`font-semibold tabular-nums ${price}`}>{formatPrice(item.price)}</span>
+            {isOff && <OffTag />}
           </span>
           {item.description && (
-            <span className="mt-0.5 block truncate text-sm text-roast-500">{item.description}</span>
+            <span className="mt-0.5 hidden truncate text-sm text-roast-500 sm:block">
+              {item.description}
+            </span>
           )}
         </span>
-        <span
-          className={`shrink-0 font-semibold tabular-nums ${
-            isOff ? "text-roast-500" : "text-espresso-700"
-          }`}
-        >
+        <span className={`hidden shrink-0 font-semibold tabular-nums sm:block ${price}`}>
           {formatPrice(item.price)}
         </span>
       </button>
@@ -195,6 +198,17 @@ function MenuRow({ item, onEdit, onSwitch }: MenuRowProps) {
         <OnMenuSwitch name={item.name} isOn={item.isOnMenu} onToggle={onSwitch} />
       </div>
     </li>
+  );
+}
+
+/** The "Off the menu" tag on an item that's switched off. */
+function OffTag({ className = "" }: { className?: string }) {
+  return (
+    <span
+      className={`shrink-0 rounded-md bg-latte-100 px-1.5 py-0.5 text-xs font-semibold text-roast-500 ${className}`}
+    >
+      Off the menu
+    </span>
   );
 }
 

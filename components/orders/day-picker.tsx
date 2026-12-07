@@ -8,7 +8,7 @@ import {
   PiCaretRightBold,
   PiSpinnerGap,
 } from "react-icons/pi";
-import { formatCafeDay, isCafeDay, shiftCafeDay } from "@/lib/cafe-time";
+import { formatCafeDay, formatCafeDayCompact, isCafeDay, shiftCafeDay } from "@/lib/cafe-time";
 
 type DayPickerProps = {
   /** The page it changes the day of: Orders or Summary. */
@@ -48,11 +48,12 @@ export function DayPicker({ basePath, day, today }: DayPickerProps) {
 
   // One control in a single white frame, split into segments: ‹ | date | › | Today.
   // overflow-hidden keeps each segment's hover fill inside the rounded frame;
-  // focus rings are drawn inset for the same reason.
+  // focus rings are drawn inset for the same reason. On phones (below sm) it
+  // takes the full width, the date fills the middle, and the date is short.
   return (
     <div
       aria-busy={isPending}
-      className="flex h-12 shrink-0 items-stretch overflow-hidden rounded-2xl bg-white ring-1 ring-latte-300"
+      className="flex h-12 w-full shrink-0 items-stretch overflow-hidden rounded-2xl bg-white ring-1 ring-latte-300 sm:w-auto"
     >
       <StepButton label="Previous day" onClick={() => goTo(shiftCafeDay(day, -1))}>
         <PiCaretLeftBold aria-hidden className="size-4" />
@@ -65,7 +66,7 @@ export function DayPicker({ basePath, day, today }: DayPickerProps) {
       <label
         // On today the date is the last segment, so it takes the frame's full
         // 16px on the right, like the Today button does on other days.
-        className={`relative flex cursor-pointer items-center gap-2 pl-3 font-semibold whitespace-nowrap ${isToday ? "pr-4" : "pr-3"} text-espresso-950 transition-colors duration-200 select-none hover:bg-latte-100 has-focus-visible:ring-2 has-focus-visible:ring-espresso-700 has-focus-visible:ring-inset`}
+        className={`relative flex min-w-0 flex-1 cursor-pointer items-center gap-2 pl-3 font-semibold whitespace-nowrap sm:flex-none ${isToday ? "pr-4" : "pr-3"} text-espresso-950 transition-colors duration-200 select-none hover:bg-latte-100 has-focus-visible:ring-2 has-focus-visible:ring-espresso-700 has-focus-visible:ring-inset`}
       >
         {/* While the new day loads, a spinner takes the calendar's place. */}
         {isPending ? (
@@ -76,9 +77,10 @@ export function DayPicker({ basePath, day, today }: DayPickerProps) {
         ) : (
           <PiCalendarBlank aria-hidden className="size-5 text-espresso-700" />
         )}
-        <span>
+        <span className="min-w-0 truncate">
           {isToday && <span className="text-espresso-700">Today · </span>}
-          {formatCafeDay(day)}
+          <span className="sm:hidden">{formatCafeDayCompact(day, today)}</span>
+          <span className="hidden sm:inline">{formatCafeDay(day)}</span>
         </span>
         <input
           type="date"

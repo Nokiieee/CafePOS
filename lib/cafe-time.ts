@@ -94,6 +94,21 @@ export function formatCafeDay(day: string): string {
   }).format(new Date(`${day}T12:00:00Z`));
 }
 
+/**
+ * A day for a narrow screen: "Fri, Nov 13". The year is added only when it
+ * isn't `today`'s year: "Thu, Nov 13, 2025".
+ */
+export function formatCafeDayCompact(day: string, today: string): string {
+  // Noon UTC on that date, shown in UTC, can't slip into the day before or after.
+  return new Intl.DateTimeFormat("en-US", {
+    timeZone: "UTC",
+    weekday: "short",
+    month: "short",
+    day: "numeric",
+    year: day.slice(0, 4) === today.slice(0, 4) ? undefined : "numeric",
+  }).format(new Date(`${day}T12:00:00Z`));
+}
+
 /** A day, short: "Nov 13". */
 export function formatCafeDayShort(day: string): string {
   // Noon UTC on that date, shown in UTC, can't slip into the day before or after.

@@ -29,6 +29,9 @@ export function OrderSearchBox({
 }: OrderSearchBoxProps) {
   const inputId = useId();
   const [text, setText] = useState(initialText);
+  // Whether the spinner or the × is showing at the box's right end. Room is
+  // kept for it only then, so on a phone the hint isn't cut short for nothing.
+  const hasEndControl = isPending || text !== "" || isSearching;
 
   function clear() {
     setText("");
@@ -69,7 +72,9 @@ export function OrderSearchBox({
         onChange={(event) => setText(event.target.value)}
         // The same soft latte edge as the controls beside it, so they read as
         // one toolbar; it darkens on hover and turns espresso on focus.
-        className="h-12 w-full appearance-none rounded-2xl border border-latte-300 bg-white pr-12 pl-12 text-espresso-950 caret-espresso-700 transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-roast-500 hover:border-roast-400 focus:border-espresso-700 focus:ring-2 focus:ring-espresso-700/20 [&::-webkit-search-cancel-button]:hidden"
+        className={`h-12 w-full appearance-none rounded-2xl border border-latte-300 bg-white pl-12 text-espresso-950 caret-espresso-700 transition-[border-color,box-shadow] duration-200 outline-none placeholder:text-roast-500 hover:border-roast-400 focus:border-espresso-700 focus:ring-2 focus:ring-espresso-700/20 [&::-webkit-search-cancel-button]:hidden ${
+          hasEndControl ? "pr-12" : "pr-4"
+        }`}
       />
       <div className="absolute top-1/2 right-1.5 -translate-y-1/2">
         {isPending ? (
@@ -78,7 +83,7 @@ export function OrderSearchBox({
             className="m-2 size-5 animate-spin text-roast-500 motion-reduce:animate-none"
           />
         ) : (
-          (text || isSearching) && (
+          hasEndControl && (
             <button
               type="button"
               aria-label={isSearching ? "Clear search and filters" : "Clear search"}

@@ -25,7 +25,8 @@ export function RangeButton({ dates, today, isPending = false, onClick }: RangeB
       type="button"
       aria-haspopup="dialog"
       onClick={onClick}
-      className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-4 whitespace-nowrap ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200"
+      // Full width on phones (below sm), like the day picker it replaces.
+      className="flex h-12 w-full shrink-0 items-center gap-2 rounded-2xl bg-white px-4 whitespace-nowrap sm:w-auto ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200"
     >
       {isPending ? (
         <PiSpinnerGap
@@ -36,7 +37,7 @@ export function RangeButton({ dates, today, isPending = false, onClick }: RangeB
         <PiCalendarBlank aria-hidden className="size-5 text-espresso-700" />
       )}
       <span className="font-semibold text-espresso-950">{rangeLabel(dates)}</span>
-      <span className="text-roast-500 tabular-nums">
+      <span className="min-w-0 truncate text-roast-500 tabular-nums">
         {formatCafeDayShort(days.from)} – {formatCafeDayShort(days.to)}
       </span>
     </button>

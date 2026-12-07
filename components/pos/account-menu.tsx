@@ -63,10 +63,14 @@ export function AccountMenu({ name, role }: AccountMenuProps) {
           // The name button can't close the menu while signing out either.
           if (!isSigningOut) setOpen((isOpen) => !isOpen);
         }}
-        className="flex h-11 max-w-full items-center gap-2.5 rounded-xl bg-espresso-700/80 px-4 text-milk border border-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] backdrop-blur-md transition-colors duration-200 outline-none hover:bg-espresso-800/85 focus-visible:ring-2 focus-visible:ring-espresso-700 focus-visible:ring-offset-2 focus-visible:ring-offset-milk active:bg-espresso-900/90"
+        className="flex h-11 max-w-full items-center gap-2.5 rounded-xl bg-espresso-700/80 px-3 text-milk border border-white/20 shadow-[inset_0_1px_0_rgb(255_255_255/0.25)] backdrop-blur-md transition-colors duration-200 outline-none hover:bg-espresso-800/85 focus-visible:ring-2 focus-visible:ring-espresso-700 focus-visible:ring-offset-2 focus-visible:ring-offset-milk active:bg-espresso-900/90 sm:px-4"
       >
         <PiUserFill aria-hidden className="size-5 shrink-0" />
-        <span className="truncate text-xl font-semibold">{name}</span>
+        {/* On phones (below sm) the header has no room for the name, so the
+            button is just the icon; the dropdown still shows the full name,
+            and screen readers still hear it. */}
+        <span className="hidden truncate text-xl font-semibold sm:block">{name}</span>
+        <span className="sr-only sm:hidden">{name}</span>
         <PiCaretDown
           aria-hidden
           className={`size-4 shrink-0 transition-transform duration-200 ${open ? "rotate-180" : ""}`}
@@ -78,8 +82,9 @@ export function AccountMenu({ name, role }: AccountMenuProps) {
           id={menuId}
           // z-30: above everything on the page, including the full-screen
           // receipt and bill on phones (z-20). Popups use the browser's top
-          // layer, so they still cover it.
-          className="absolute top-full left-0 z-30 mt-2 w-48 sm:right-0 sm:left-auto rounded-2xl bg-white p-1.5 shadow-[0_12px_32px_-12px_rgb(61_36_25/0.35)] ring-1 ring-latte-200"
+          // layer, so they still cover it. Lined up with the button's right
+          // edge, since the button sits at the right end of the header.
+          className="absolute top-full right-0 z-30 mt-2 w-48 rounded-2xl bg-white p-1.5 shadow-[0_12px_32px_-12px_rgb(61_36_25/0.35)] ring-1 ring-latte-200"
         >
           {/* Who is signed in. The full name here, since the button may cut it short. */}
           <div className="px-3 pt-2 pb-2.5">

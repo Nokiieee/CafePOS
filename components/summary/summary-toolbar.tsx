@@ -51,11 +51,13 @@ export function SummaryToolbar({ dayPicker, dates, day, today }: SummaryToolbarP
       ) : (
         <>
           {dayPicker}
+          {/* On phones the day picker takes the whole row, so Dates gets the
+              next one to itself, across the full width too. */}
           <button
             type="button"
             aria-haspopup="dialog"
             onClick={() => setIsOpen(true)}
-            className="flex h-12 shrink-0 items-center gap-2 rounded-2xl bg-white px-4 font-medium text-espresso-800 ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200"
+            className="flex h-12 w-full shrink-0 items-center justify-center gap-2 rounded-2xl sm:w-auto bg-white px-4 font-medium text-espresso-800 ring-1 ring-latte-300 transition-colors duration-200 outline-none hover:bg-latte-100 focus-visible:ring-2 focus-visible:ring-espresso-700 active:bg-latte-200"
           >
             {isPending ? (
               <PiSpinnerGap
