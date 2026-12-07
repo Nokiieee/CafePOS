@@ -3,6 +3,23 @@ import { PiCoffeeBean } from "react-icons/pi";
 import { formatPrice } from "@/lib/format-price";
 import type { MenuItem } from "@/lib/menu";
 
+/**
+ * As many columns as fit, at least 9rem wide, but never more than 5, so a
+ * wide desktop gets bigger cards instead of more of them (the iPad fits 4).
+ * Each column is at least a fifth of the row minus its 4 gaps (gap-4 = 1rem
+ * each), so a 6th can't fit. Shared with the skeleton so both match.
+ */
+const GRID =
+  "grid grid-cols-[repeat(auto-fill,minmax(max(9rem,calc((100%_-_4rem)/5)),1fr))] gap-4";
+
+/**
+ * How wide a card's photo is shown, for `next/image`. From 1440px there are 5
+ * columns: the screen minus the rail (7rem), the bill (21rem), the side
+ * padding (5rem) and 4 gaps (4rem), split in 5. From `md` up to there, cards
+ * stay under 240px whether 2, 3, 4 or 5 fit.
+ */
+const PHOTO_SIZES = "(min-width: 1440px) calc((100vw - 37rem) / 5), (min-width: 768px) 240px, 45vw";
+
 type MenuGridProps = {
   items: MenuItem[];
   /** Called with the item when its card is tapped. */
@@ -11,7 +28,7 @@ type MenuGridProps = {
 
 export function MenuGrid({ items, onSelect }: MenuGridProps) {
   return (
-    <ul className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-4">
+    <ul className={GRID}>
       {items.map((item) => (
         <li key={item.id} className="flex">
           {/* The whole card is one button, so it's easy to tap and works with the keyboard. */}
@@ -28,7 +45,7 @@ export function MenuGrid({ items, onSelect }: MenuGridProps) {
                   src={item.image}
                   alt=""
                   fill
-                  sizes="(min-width: 768px) 200px, 45vw"
+                  sizes={PHOTO_SIZES}
                   className="object-contain p-2 mask-x-from-88% mask-x-to-100% mask-y-from-88% mask-y-to-100%"
                 />
               ) : (
@@ -72,7 +89,7 @@ export function MenuGridSkeleton() {
     <div
       aria-busy="true"
       aria-label="Loading the menu"
-      className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-4"
+      className={GRID}
     >
       {Array.from({ length: 8 }, (_, card) => (
         <div
